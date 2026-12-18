@@ -6,14 +6,17 @@
   <title>Omar &amp; Maryam | Engagement Invitation</title>
 
   <!-- ===== Link Preview (WhatsApp / Telegram) ===== -->
-  <!-- غيري YOUR_USERNAME و REPO_NAME لرابط الجيت هاب بتاعك -->
   <meta property="og:site_name" content="Omar & Maryam" />
   <meta property="og:title" content="Omar & Maryam" />
   <meta property="og:description" content="We invite you to the engagement party of Omar & Maryam | Friday, January 1, 2027 | Near El-Malaab El-Kabeer" />
-  <meta property="og:image" content="https://mayad-a.github.io/omar-maryam-Engagement/cover.jpg" />
+  <meta property="og:image" content="https://mayad-a.github.io/omar-maryam-Engagement/cover.jpeg?v=3" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
   <meta property="og:url" content="https://mayad-a.github.io/omar-maryam-Engagement/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://mayad-a.github.io/omar-maryam-Engagement/cover.jpeg?v=3" />
 
   <!-- Exact Fonts from Original Site -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -269,6 +272,7 @@
       display: block;
       pointer-events: none;
     }
+
     /* ===== Photo Gallery ===== */
     .gallery-grid { display: flex; flex-direction: column; gap: 16px; }
     .gallery-img {
@@ -395,7 +399,6 @@
 </head>
 <body class="locked">
 
-  <!-- Background Music: ارفعي ملف الأغنية باسم music.mp3 جنب index.html -->
   <audio id="bg-music" loop>
     <source src="music.mp3" type="audio/mpeg" />
   </audio>
@@ -461,7 +464,6 @@
     <section>
       <h2 class="heading-light">PHOTO GALLERY</h2>
       <div class="gallery-grid">
-        <!-- غيري اسم صورة المعرض اللي عندك لـ photo1.jpg -->
         <img class="gallery-img" src="photo1.jpg" alt="Omar & Maryam" />
       </div>
     </section>
@@ -551,7 +553,7 @@
         <div id="wishes-container" class="wishes-list">
           <div class="empty-wishes">No wishes yet. Be the first!</div>
         </div>
-        <img src="flower-decoration.webp" class="flower-img" style="bottom:-22px; left:-22px; width:135px;" alt="" />
+        <img src="flower-decoration.webp" class="flower-img" style="bottom:-22px; right:-22px; width:135px; transform:scaleX(-1);" alt="" />
       </div>
     </section>
 
@@ -657,7 +659,7 @@
       const name = document.getElementById('rsvp-name').value.trim();
       const guests = document.getElementById('rsvp-guests').value || 1;
       if (!name) return alert('Please enter your name');
-      const phone = '201000000000'; // حطي رقم الواتساب هنا
+      const phone = '201060828660'; // حطي رقم الواتساب هنا
       const msg = encodeURIComponent(`Hello! I'm ${name}, confirming attendance for Omar & Maryam's engagement (${guests} guest/s).`);
       window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
       rsvpModal.classList.remove('active');
@@ -672,7 +674,7 @@
       document.getElementById('guest-wish').value = sampleWishes[Math.floor(Math.random() * sampleWishes.length)];
     });
 
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxUGpysSKdW0L4YC694gSHB2S32ZfzXI5DEMqGAVnsIey9rdnfLptSeSCE1a32cjERnhQ/exec'; // حطي رابط الـ Web app URL هنا
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxUGpysSKdW0L4YC694gSHB2S32ZfzXI5DEMqGAVnsIey9rdnfLptSeSCE1a32cjERnhQ/exec';
     const gbForm = document.getElementById('guestbook-form');
     const wishesContainer = document.getElementById('wishes-container');
 
@@ -715,33 +717,6 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxUGpysSKdW0L4YC694g
     });
 
     loadWishes();
-
-      submitBtn.textContent = 'SENDING...';
-      submitBtn.disabled = true;
-
-      try {
-        // غيّري الإيميل هنا لإيميلك الحقيقي
-        await fetch('https://formsubmit.co/ajax/mm0425689@gmail.com', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            Name: name,
-            Wish: wish,
-            _subject: '💌 New Engagement Wish for Omar & Maryam!'
-          })
-        });
-        submitBtn.textContent = 'SENT ♥';
-        gbForm.reset();
-        setTimeout(() => { submitBtn.textContent = 'SEND WISHES'; submitBtn.disabled = false; }, 2500);
-      } catch (err) {
-        submitBtn.textContent = 'SEND WISHES';
-        submitBtn.disabled = false;
-      }
-    });
-    renderWishes();
   </script>
 </body>
 </html>
