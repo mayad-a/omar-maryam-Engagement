@@ -680,16 +680,43 @@
         ? wishes.map(w => `<div class="wish-item"><strong>${w.name}</strong><p>${w.wish}</p></div>`).join('')
         : '<div class="empty-wishes">No wishes yet. Be the first!</div>';
     }
-    gbForm.addEventListener('submit', (e) => {
+    gbForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('guest-name').value.trim();
       const wish = document.getElementById('guest-wish').value.trim();
+      const submitBtn = gbForm.querySelector('.gb-submit');
       if (!name || !wish) return;
+
+      // حفظ وعرض التهنئة للضيف فورًا
       const wishes = JSON.parse(localStorage.getItem('om_wishes') || '[]');
       wishes.unshift({ name, wish });
       localStorage.setItem('om_wishes', JSON.stringify(wishes));
-      gbForm.reset();
       renderWishes();
+
+      submitBtn.textContent = 'SENDING...';
+      submitBtn.disabled = true;
+
+      try {
+        // غيّري الإيميل هنا لإيميلك الحقيقي
+        await fetch('https://formsubmit.co/ajax/mm0425689@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            Name: name,
+            Wish: wish,
+            _subject: '💌 New Engagement Wish for Omar & Maryam!'
+          })
+        });
+        submitBtn.textContent = 'SENT ♥';
+        gbForm.reset();
+        setTimeout(() => { submitBtn.textContent = 'SEND WISHES'; submitBtn.disabled = false; }, 2500);
+      } catch (err) {
+        submitBtn.textContent = 'SEND WISHES';
+        submitBtn.disabled = false;
+      }
     });
     renderWishes();
   </script>
